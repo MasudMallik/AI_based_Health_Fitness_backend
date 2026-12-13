@@ -1,0 +1,31 @@
+
+services:
+  backend:
+    build:
+      context: /backend
+      dockerfile: DockerFile
+    container_name: backend
+    depends_on: 
+      - postgres
+    ports: 
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://admin:Admin@postgres:5432/mydb
+      SECRET_KEY: Admin@12143
+      ALGORITHM: HS256
+
+  postgres:
+    image: postgres:16
+    container_name: postgres_db
+    environment:
+      postgres_db : mydb
+      postgres_user: admin
+      postgres_password: Admin
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+    
